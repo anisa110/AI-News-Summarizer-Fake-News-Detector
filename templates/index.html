@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI News Summarizer & Fake News Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        // Show loading spinner when form is submitted
+        function showLoading() {
+            document.getElementById("loading").style.display = "block";
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>📰 AI News Summarizer & Fake News Detector</h1>
+        <form method="POST" onsubmit="showLoading()">
+            <label for="url">Enter News Article URL:</label>
+            <input type="text" id="url" name="url" placeholder="Paste article URL here..." required>
+            <button type="submit">Analyze</button>
+        </form>
+
+        <!-- Loading Spinner -->
+        <div id="loading" class="loading">
+            <p>⏳ Analyzing article... Please wait.</p>
+            <div class="spinner"></div>
+        </div>
+
+        {% if summary %}
+        <div class="result">
+            <h2>📌 Summary:</h2>
+            <p>{{ summary }}</p>
+        </div>
+        {% endif %}
+
+        {% if prediction is not none %}
+        <div class="result">
+            <h2>🚨 Fake News Detection:</h2>
+            {% if prediction == 1 %}
+                <p class="fake">⚠️ This article is likely <strong>FAKE</strong>.</p>
+            {% else %}
+                <p class="real">✅ This article appears <strong>REAL</strong>.</p>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
